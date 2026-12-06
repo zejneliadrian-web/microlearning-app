@@ -1,40 +1,41 @@
-import { useMemo, useState } from 'react'
-import { CATEGORIES, lessons } from './data/lessons'
-import { useProgress } from './hooks/useProgress'
-import { StatsBar } from './components/StatsBar'
-import { CategoryPicker } from './components/CategoryPicker'
-import { Feed } from './components/Feed'
+import { useState } from 'react'
+import { useStore } from './hooks/useStore'
+import { GuidedPrayer } from './components/GuidedPrayer'
+import { Lessons } from './components/Lessons'
+import { Quiz } from './components/Quiz'
+
+const TABS = [
+  { id: 'pray', label: 'Be', icon: '🕌' },
+  { id: 'learn', label: 'Lär dig', icon: '📖' },
+  { id: 'quiz', label: 'Repetera', icon: '✨' },
+] as const
 
 export default function App() {
-  const { xp, streak, recordCompletion } = useProgress()
-  const [category, setCategory] = useState('Alla')
-  const [pickerOpen, setPickerOpen] = useState(false)
-
-  const filtered = useMemo(
-    () => (category === 'Alla' ? lessons : lessons.filter((l) => l.category === category)),
-    [category],
-  )
+  const api = useStore()
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('pray')
 
   return (
-    <div className="relative h-screen w-full bg-black">
-      <StatsBar
-        xp={xp}
-        streak={streak}
-        category={category === 'Alla' ? 'Alla ämnen' : category}
-        onCategoryChange={() => setPickerOpen(true)}
-      />
-      <Feed lessons={filtered} onAnswered={recordCompletion} />
-      {pickerOpen && (
-        <CategoryPicker
-          categories={CATEGORIES}
-          active={category}
-          onSelect={(c) => {
-            setCategory(c)
-            setPickerOpen(false)
-          }}
-          onClose={() => setPickerOpen(false)}
-        />
-      )}
+    <div className="flex h-full flex-col bg-[#08110e] text-stone-100">
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        {tab === 'pray' && <GuidedPrayer api={api} />}
+        {tab === 'learn' && <Lessons api={api} />}
+        {tab === 'quiz' && <Quiz api={api} />}
+      </div>
+      <nav className="flex border-t border-emerald-950 bg-[#0a1713] pb-[env(safe-area-inset-bottom)]">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            aria-current={tab === t.id}
+            className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs ${
+              tab === t.id ? 'text-amber-200' : 'text-stone-500'
+            }`}
+          >
+            <span className="text-lg">{t.icon}</span>
+            {t.label}
+          </button>
+        ))}
+      </nav>
     </div>
   )
 }

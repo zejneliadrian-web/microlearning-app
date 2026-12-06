@@ -1,205 +1,332 @@
-import type { Lesson } from '../types'
+import { TEXT, type Posture } from './prayer'
 
-export const CATEGORIES = [
-  'Vetenskap',
-  'Historia',
-  'Språk',
-  'Ekonomi',
-  'Psykologi',
-  'Teknik',
-] as const
+export interface Slide {
+  heading: string
+  body?: string[]
+  arabic?: string
+  translit?: string
+  swedish?: string
+  figure?: Posture
+}
 
-export const lessons: Lesson[] = [
+export interface Lesson {
+  id: string
+  title: string
+  summary: string
+  minutes: number
+  slides: Slide[]
+}
+
+export const LESSONS: Lesson[] = [
   {
-    id: 'sci-1',
-    category: 'Vetenskap',
-    title: 'Varför himlen är blå',
-    hook: 'Solljus är egentligen vitt. Så varför ser himlen blå ut?',
-    body: 'Jordens atmosfär sprider kortare ljusvågor (blått) mycket mer än längre vågor (rött), ett fenomen som kallas Rayleighspridning. Blått ljus studsar runt i alla riktningar och når dina ögon från hela himlen.',
-    funFact: 'Vid solnedgång passerar ljuset genom mer atmosfär, så det mesta blå ljuset sprids bort innan det når dig — därav de röda/orangea färgerna.',
-    quiz: {
-      question: 'Varför är himlen blå och inte till exempel grön?',
-      options: [
-        { text: 'Blått ljus har kortast våglängd av de synliga färgerna och sprids mest', correct: true },
-        { text: 'Havet reflekterar blått ljus upp mot himlen', correct: false },
-        { text: 'Ozonlagret är blått', correct: false },
-      ],
-    },
+    id: 'forberedelse',
+    title: 'Innan du ber',
+    summary: 'Vad som behövs för att bönen ska vara giltig.',
+    minutes: 3,
+    slides: [
+      {
+        heading: 'Bönen (ṣalāh)',
+        body: [
+          'Bönen är islams andra pelare. Du ber fem gånger om dagen: fajr, dhuhr, asr, maghrib och isha.',
+          'Den här appen följer hanafi-skolan. Andra skolor skiljer sig i några detaljer, och det är bra att fråga en imam eller lärare när du är osäker.',
+        ],
+      },
+      {
+        heading: 'Sex villkor',
+        body: [
+          'Renhet: du har wudūʾ (och är fri från större orenhet).',
+          'Ren plats och rena kläder.',
+          'Täckt kroppsdel (ʿawra): män från naveln till knäna, kvinnor hela kroppen utom ansikte, händer och fötter.',
+          'Rätt tid: varje bön har sitt tidsfönster.',
+          'Qibla: du vänder dig mot Kaba i Mecka. Från Sverige ungefär mot sydost.',
+          'Avsikt (niyyah): du bestämmer i hjärtat vilken bön du ber.',
+        ],
+      },
+      {
+        heading: 'Börja enkelt',
+        body: [
+          'Du behöver inte kunna allt från start. Börja med att följa bönen i det guidade läget, steg för steg, och låt tempot sänkas till ”Långsamt”.',
+          'Lär dig Al-Fātiḥa först. Allt annat byggs ovanpå den.',
+        ],
+      },
+    ],
   },
   {
-    id: 'sci-2',
-    category: 'Vetenskap',
-    title: 'Din kropp byter ut sig själv',
-    hook: 'Nästan ingen cell i din kropp är samma som för tio år sedan.',
-    body: 'De flesta av kroppens celler ersätts kontinuerligt. Röda blodkroppar lever ca 4 månader, hudceller ca 2-4 veckor, medan vissa hjärnceller kan finnas kvar hela livet.',
-    funFact: 'Skelettet ditt byts ut i sin helhet ungefär vart tionde år.',
-    quiz: {
-      question: 'Vilka celler byts normalt INTE ut under ditt liv?',
-      options: [
-        { text: 'Vissa neuroner i hjärnan', correct: true },
-        { text: 'Röda blodkroppar', correct: false },
-        { text: 'Hudceller', correct: false },
-      ],
-    },
+    id: 'wudu',
+    title: 'Wudūʾ: rituell tvagning',
+    summary: 'Så gör du dig ren före bönen.',
+    minutes: 4,
+    slides: [
+      {
+        heading: '1. Avsikt och bismillāh',
+        body: [
+          'Bestäm i hjärtat att du tvättar dig för bönen och säg bismillāh (”i Guds namn”).',
+        ],
+        arabic: 'بِسْمِ اللَّهِ',
+        translit: 'Bismi llāh',
+        swedish: 'I Guds namn.',
+      },
+      {
+        heading: '2. Händer, mun och näsa',
+        body: [
+          'Tvätta händerna till handlederna tre gånger.',
+          'Skölj munnen tre gånger.',
+          'Dra in vatten i näsan och snyt ut tre gånger.',
+          'Det här är sunna, men rekommenderat varje gång.',
+        ],
+      },
+      {
+        heading: '3. Ansiktet (fard)',
+        body: [
+          'Tvätta hela ansiktet tre gånger, från hårfästet till hakan och från öra till öra.',
+          'Ansiktet är en av fyra fard-delar i wudūʾ. Minst en gång måste du tvätta det.',
+        ],
+      },
+      {
+        heading: '4. Armarna (fard)',
+        body: [
+          'Tvätta höger arm till och med armbågen, sedan vänster. Tre gånger vardera.',
+          'Armbågarna ska vara med.',
+        ],
+      },
+      {
+        heading: '5. Torka huvudet (fard)',
+        body: [
+          'Dra de fuktiga händerna över huvudet, minst en fjärdedel måste täckas (masḥ). Gör det en gång.',
+          'Torka sedan öronen med fingrarna.',
+        ],
+      },
+      {
+        heading: '6. Fötterna (fard)',
+        body: [
+          'Tvätta höger fot till och med fotleden, sedan vänster. Tre gånger vardera.',
+          'Se till att vattnet når mellan tårna.',
+        ],
+      },
+      {
+        heading: 'Vad bryter wudūʾ?',
+        body: [
+          'Att gå på toaletten (urin, avföring eller gas).',
+          'Blod eller var som rinner ut från kroppen.',
+          'Att kräkas en munfull.',
+          'Att sova liggande eller lutande, eller att förlora medvetandet.',
+          'Att prata, äta eller gå bryter inte wudūʾ.',
+        ],
+      },
+    ],
   },
   {
-    id: 'hist-1',
-    category: 'Historia',
-    title: 'Det kortaste kriget någonsin',
-    hook: 'Ett krig som var slut innan de flesta soldater hann ladda om.',
-    body: 'Anglo-Zanzibar-kriget 1896 varade mellan 38 och 45 minuter. Storbritannien bombarderade sultanens palats efter en tronföljdstvist, och sultanen kapitulerade nästan omedelbart.',
-    funFact: 'Kriget är officiellt registrerat i Guinness rekordbok som det kortaste i historien.',
-    quiz: {
-      question: 'Ungefär hur länge varade Anglo-Zanzibar-kriget?',
-      options: [
-        { text: 'Under en timme', correct: true },
-        { text: 'En vecka', correct: false },
-        { text: 'Tre dagar', correct: false },
-      ],
-    },
+    id: 'tider',
+    title: 'Böner, tider och rak’a',
+    summary: 'De fem bönerna och hur många rak’a varje bön har.',
+    minutes: 3,
+    slides: [
+      {
+        heading: 'En rak’a',
+        body: [
+          'En rak’a är en enhet i bönen: stå, buga, sujūd, sitta, sujūd. Varje bön består av ett bestämt antal rak’a.',
+        ],
+      },
+      {
+        heading: 'Fard-böner',
+        body: [
+          'Fajr: 2 rak’a, från gryning till soluppgång.',
+          'Dhuhr: 4 rak’a, efter att solen passerat zenit.',
+          'Asr: 4 rak’a, eftermiddag fram till solnedgång.',
+          'Maghrib: 3 rak’a, direkt efter solnedgång.',
+          'Isha: 4 rak’a, när skymningen försvunnit.',
+        ],
+      },
+      {
+        heading: 'Exakta tider',
+        body: [
+          'Tiderna ändras med plats och årstid, särskilt i Sverige. Använd tabellerna från din lokala moské eller en pålitlig bönetidsapp för just din ort.',
+        ],
+      },
+    ],
   },
   {
-    id: 'hist-2',
-    category: 'Historia',
-    title: 'Pyramiderna är äldre än du tror',
-    hook: 'Cleopatra levde närmare månlandningen i tid än byggandet av pyramiderna.',
-    body: 'Cheopspyramiden byggdes ca 2560 f.Kr. Cleopatra föddes ca 69 f.Kr. — det är nästan 2500 år emellan, medan det bara är drygt 2000 år mellan Cleopatra och idag.',
-    funFact: 'Det gör tidsspannet mellan pyramiderna och Cleopatra större än mellan Cleopatra och oss.',
-    quiz: {
-      question: 'Vad ligger tidsmässigt närmast Cleopatras liv?',
-      options: [
-        { text: 'Månlandningen 1969', correct: true },
-        { text: 'Byggandet av Cheopspyramiden', correct: false },
-        { text: 'Båda lika nära', correct: false },
-      ],
-    },
+    id: 'staellningar',
+    title: 'Ställningarna',
+    summary: 'Stående, buga, sujūd och sittande.',
+    minutes: 4,
+    slides: [
+      {
+        heading: 'Takbir',
+        figure: 'takbir',
+        body: [
+          'Höj händerna mot öronen och säg Allāhu akbar. Bönen har börjat.',
+        ],
+        ...TEXT.takbir,
+      },
+      {
+        heading: 'Stående (qiyām)',
+        figure: 'fold',
+        body: [
+          'Män: händerna knäppta under naveln, höger över vänster. Kvinnor: på bröstet.',
+          'Blicken är riktad mot platsen för sujūd.',
+        ],
+      },
+      {
+        heading: 'Rukūʿ',
+        figure: 'ruku',
+        body: [
+          'Böj dig så att ryggen och nacken är i linje. Händerna på knäna.',
+          'Säg tre gånger Subḥāna rabbiya l-ʿaẓīm.',
+        ],
+      },
+      {
+        heading: 'Resa sig (qawma)',
+        figure: 'qawma',
+        body: ['Res dig helt och stå rak. Armarna längs sidorna.'],
+        arabic: `${TEXT.qawmaTasmi.arabic} ۝ ${TEXT.qawmaTahmid.arabic}`,
+        translit: `${TEXT.qawmaTasmi.translit}. ${TEXT.qawmaTahmid.translit}.`,
+      },
+      {
+        heading: 'Sujūd',
+        figure: 'sujud',
+        body: [
+          'Sju delar mot marken: panna och näsa, båda händerna, båda knäna, och tårna.',
+          'Armbågarna lyfts från marken (män). Kvinnor håller sig mer sammanhållna.',
+          'Säg tre gånger Subḥāna rabbiya l-aʿlā.',
+        ],
+      },
+      {
+        heading: 'Sittande',
+        figure: 'jalsa',
+        body: [
+          'Sitt på vänster fot med höger fot upprätt. Händerna vilar på låren.',
+          'Efter första sujūd sitter du en kort stund innan andra.',
+        ],
+      },
+      {
+        heading: 'Salām',
+        figure: 'salam',
+        body: ['Avsluta bönen genom att vända huvudet åt höger och sedan åt vänster, med hälsningen.'],
+        ...TEXT.salam,
+      },
+    ],
   },
   {
-    id: 'lang-1',
-    category: 'Språk',
-    title: 'Ordet "OK" kommer ifrån...',
-    hook: 'Ett av världens mest använda ord började som ett skämt.',
-    body: '"OK" tros komma från 1830-talets amerikanska trend att medvetet felstava förkortningar som skämt — "oll korrect" istället för "all correct".',
-    funFact: '"OK" är idag ett av de mest igenkända orden på jorden, oavsett språk.',
-    quiz: {
-      question: 'Vad stod "OK" troligen ursprungligen för?',
-      options: [
-        { text: 'En medveten felstavning av "all correct"', correct: true },
-        { text: 'Initialerna på en amerikansk president', correct: false },
-        { text: 'En militär kod', correct: false },
-      ],
-    },
+    id: 'fatiha',
+    title: 'Al-Fātiḥa',
+    summary: 'Den viktigaste texten i bönen.',
+    minutes: 4,
+    slides: [
+      {
+        heading: 'Al-Fātiḥa',
+        body: [
+          'Fātiḥa läses i varje rak’a. Lär dig en rad i taget.',
+          'Lyssna på uttalet med knappen i det guidade läget.',
+        ],
+      },
+      {
+        heading: 'Vers 1–3',
+        arabic:
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ',
+        translit:
+          'Bismi llāhi r-raḥmāni r-raḥīm. Al-ḥamdu li-llāhi rabbi l-ʿālamīn. Ar-raḥmāni r-raḥīm.',
+        swedish:
+          'I Guds, den Nåderikes, den Barmhärtiges namn. Lovad vare Gud, världarnas Herre, den Nåderike, den Barmhärtige.',
+      },
+      {
+        heading: 'Vers 4–5',
+        arabic: 'مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+        translit: 'Māliki yawmi d-dīn. Iyyāka naʿbudu wa iyyāka nastaʿīn.',
+        swedish: 'Domedagens härskare. Dig tillber vi och hos Dig söker vi hjälp.',
+      },
+      {
+        heading: 'Vers 6–7',
+        arabic:
+          'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+        translit:
+          'Ihdinā ṣ-ṣirāṭa l-mustaqīm. Ṣirāṭa lladhīna anʿamta ʿalayhim, ghayri l-maghḍūbi ʿalayhim wa lā ḍ-ḍāllīn.',
+        swedish:
+          'Led oss på den raka vägen, deras väg som Du har välsignat, inte de som har väckt Din vrede och inte de vilsegångna.',
+      },
+      {
+        heading: 'Hela suran',
+        ...TEXT.fatiha,
+        body: ['Efter sista ordet säger du tyst āmīn (”så vare det”).'],
+      },
+    ],
   },
   {
-    id: 'lang-2',
-    category: 'Språk',
-    title: 'Ett språk utan ord för "vänster" och "höger"',
-    hook: 'Vissa folk navigerar bara med väderstreck — även inomhus.',
-    body: 'Guugu Yimithirr-talare i Australien använder norr/söder/öster/väster istället för vänster/höger, även för kroppsdelar. Det gör talarna extremt skickliga på att alltid veta vart de är vända.',
-    funFact: 'Forskning visar att detta faktiskt formar hur talarna tänker rumsligt jämfört med svensk- eller engelsktalande.',
-    quiz: {
-      question: 'Hur beskriver Guugu Yimithirr-talare riktningar?',
-      options: [
-        { text: 'Med väderstreck som norr och söder', correct: true },
-        { text: 'Med vänster och höger som svenska', correct: false },
-        { text: 'De pekar bara', correct: false },
-      ],
-    },
+    id: 'suror',
+    title: 'Korta suror',
+    summary: 'Al-Ikhlāṣ och Al-Kawthar.',
+    minutes: 3,
+    slides: [
+      {
+        heading: 'Sura efter Fātiḥa',
+        body: [
+          'I fard-bönens första och andra rak’a läser du en sura efter Al-Fātiḥa. Börja med två korta.',
+        ],
+      },
+      { heading: 'Al-Ikhlāṣ (112)', ...TEXT.ikhlas },
+      { heading: 'Al-Kawthar (108)', ...TEXT.kawthar },
+    ],
   },
   {
-    id: 'econ-1',
-    category: 'Ekonomi',
-    title: 'Varför inflation känns värre än den är',
-    hook: 'Din hjärna hatar prisökningar mer än den gillar löneökningar.',
-    body: 'Förlustaversion gör att en prisökning på 5% känns värre än vad en löneökning på 5% känns bra — även om de tar ut varandra ekonomiskt. Det gör att inflation upplevs som extra smärtsamt.',
-    funFact: 'Detta är samma psykologiska bias som gör att vi hatar att förlora 100 kr mer än vi gillar att vinna 100 kr.',
-    quiz: {
-      question: 'Vad kallas fenomenet att förluster känns värre än vinster känns bra?',
-      options: [
-        { text: 'Förlustaversion', correct: true },
-        { text: 'Ankareffekten', correct: false },
-        { text: 'Sunk cost fallacy', correct: false },
-      ],
-    },
+    id: 'ord',
+    title: 'Ord i rukūʿ och sujūd',
+    summary: 'Tasbīḥ och orden när du reser dig.',
+    minutes: 2,
+    slides: [
+      { heading: 'I rukūʿ', figure: 'ruku', body: ['Säg tre gånger.'], ...TEXT.ruku },
+      {
+        heading: 'När du reser dig',
+        figure: 'qawma',
+        body: ['Säg först det första, sedan det andra när du står.'],
+        arabic: `${TEXT.qawmaTasmi.arabic} ۝ ${TEXT.qawmaTahmid.arabic}`,
+        translit: `${TEXT.qawmaTasmi.translit}. ${TEXT.qawmaTahmid.translit}.`,
+        swedish: `${TEXT.qawmaTasmi.swedish} ${TEXT.qawmaTahmid.swedish}`,
+      },
+      { heading: 'I sujūd', figure: 'sujud', body: ['Säg tre gånger.'], ...TEXT.sujud },
+    ],
   },
   {
-    id: 'econ-2',
-    category: 'Ekonomi',
-    title: 'Ränta-på-ränta i praktiken',
-    hook: '1000 kr som växer 7% per år dubblas ungefär vart tionde år.',
-    body: '72-regeln är ett snabbt sätt att uppskatta dubbleringstid: dela 72 med räntan i procent. Vid 7% ränta tar det ca 72/7 ≈ 10 år att dubbla kapitalet.',
-    funFact: 'Regeln fungerar förvånansvärt bra för räntor mellan 2% och 15%.',
-    quiz: {
-      question: 'Ungefär hur lång tid tar det att dubbla pengar vid 6% årlig ränta (72-regeln)?',
-      options: [
-        { text: 'Cirka 12 år', correct: true },
-        { text: 'Cirka 6 år', correct: false },
-        { text: 'Cirka 20 år', correct: false },
-      ],
-    },
+    id: 'tashahhud',
+    title: 'Tashahhud, ṣalawāt och duʿāʾ',
+    summary: 'Det du läser när du sitter.',
+    minutes: 5,
+    slides: [
+      {
+        heading: 'Första sittandet',
+        figure: 'sit',
+        body: [
+          'I bön med tre eller fyra rak’a sitter du efter den andra. Där läser du bara tashahhud och reser dig sedan.',
+        ],
+      },
+      { heading: 'Tashahhud', figure: 'sit', ...TEXT.tashahhud },
+      { heading: 'Ṣalawāt', figure: 'sit', ...TEXT.salawat },
+      { heading: 'Duʿāʾ', figure: 'sit', ...TEXT.dua },
+    ],
   },
   {
-    id: 'psych-1',
-    category: 'Psykologi',
-    title: 'Varför doomscrolling känns omöjligt att sluta med',
-    hook: 'Appen du inte kan sluta scrolla är byggd på samma system som spelautomater.',
-    body: 'Sociala flöden använder "variable ratio reinforcement" — du vet aldrig om nästa scroll ger något intressant, vilket är samma belöningsmönster som gör slotmaskiner beroendeframkallande.',
-    funFact: 'Att byta ut oförutsägbara belöningar mot förutsägbara, avgränsade mikrolektioner (som denna!) kan minska suget efter att scrolla.',
-    quiz: {
-      question: 'Vilket psykologiskt fenomen gör sociala flöden svåra att sluta scrolla?',
-      options: [
-        { text: 'Oförutsägbara belöningar (variable ratio reinforcement)', correct: true },
-        { text: 'Klassisk betingning', correct: false },
-        { text: 'Confirmation bias', correct: false },
-      ],
-    },
-  },
-  {
-    id: 'psych-2',
-    category: 'Psykologi',
-    title: 'Dunning-Kruger-effekten',
-    hook: 'Ju mindre du kan om något, desto säkrare kan du känna dig.',
-    body: 'Nybörjare inom ett område saknar ofta kunskapen som krävs för att inse hur mycket de inte kan, vilket ger falsk självsäkerhet. Med mer kunskap kommer ofta en period av ökad osäkerhet.',
-    funFact: 'Effekten är en av anledningarna till att experter ofta verkar mer tveksamma än nybörjare i en debatt.',
-    quiz: {
-      question: 'Vad beskriver Dunning-Kruger-effekten?',
-      options: [
-        { text: 'Nybörjare kan överskatta sin kompetens pga bristande självinsikt', correct: true },
-        { text: 'Experter är alltid mest självsäkra', correct: false },
-        { text: 'Kunskap minskar linjärt med ålder', correct: false },
-      ],
-    },
-  },
-  {
-    id: 'tech-1',
-    category: 'Teknik',
-    title: 'Varför Wi-Fi heter Wi-Fi',
-    hook: 'Det betyder inte "Wireless Fidelity" — det var bara ett catchy namn.',
-    body: 'Namnet "Wi-Fi" uppfanns av en reklambyrå för att låta bra, som en lek på "Hi-Fi". Det är inte en förkortning för något tekniskt, trots vanliga missuppfattningar.',
-    funFact: 'Wi-Fi Alliance har själva bekräftat att det inte står för "Wireless Fidelity".',
-    quiz: {
-      question: 'Vad står "Wi-Fi" egentligen för?',
-      options: [
-        { text: 'Ingenting tekniskt — det är ett påhittat varumärkesnamn', correct: true },
-        { text: 'Wireless Fidelity', correct: false },
-        { text: 'Wireless Field', correct: false },
-      ],
-    },
-  },
-  {
-    id: 'tech-2',
-    category: 'Teknik',
-    title: 'Det första datormusen var av trä',
-    hook: 'Musen du använder idag härstammar från en handgjord trälåda från 1964.',
-    body: 'Douglas Engelbart byggde den första datormusen i trä med två hjul som registrerade rörelse i X- och Y-led. Den kallades internt för "X-Y Position Indicator for a Display System".',
-    funFact: 'Namnet "mus" kom för att sladden bak liknade en svans.',
-    quiz: {
-      question: 'Vad var den första datormusen tillverkad av?',
-      options: [
-        { text: 'Trä', correct: true },
-        { text: 'Plast', correct: false },
-        { text: 'Aluminium', correct: false },
-      ],
-    },
+    id: 'misstag',
+    title: 'Vanliga misstag',
+    summary: 'Om du tappar bort dig eller glömmer något.',
+    minutes: 2,
+    slides: [
+      {
+        heading: 'Du tappar räkningen',
+        body: [
+          'Det händer alla. Gå på det du tror är mest sannolikt. Om du är riktigt osäker, gå på det lägsta antalet.',
+        ],
+      },
+      {
+        heading: 'Du glömmer ett ord',
+        body: [
+          'Fortsätt bönen. Små glömda ord gör den oftast inte ogiltig. Fråga en lärare om du är osäker.',
+        ],
+      },
+      {
+        heading: 'Be en lärare lyssna',
+        body: [
+          'Appen kan inte rätta ditt uttal. Be någon som kan, en imam, en vän, att lyssna när du läser Fātiḥa.',
+        ],
+      },
+    ],
   },
 ]

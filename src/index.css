@@ -6,24 +6,27 @@ html, body, #root {
 }
 
 body {
+  background: #08110e;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   overscroll-behavior-y: none;
 }
 
-.snap-scroll {
-  scroll-snap-type: y mandatory;
-  overflow-y: scroll;
-  -webkit-overflow-scrolling: touch;
+.arabic {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', 'Geeza Pro', serif;
 }
 
-.snap-scroll::-webkit-scrollbar {
-  display: none;
+.btn {
+  border-radius: 9999px;
+  border: 1px solid #44403c;
+  padding: 0.75rem 1.1rem;
+  color: #e7e5e4;
 }
+.btn:disabled { opacity: 0.3; }
+.btn:hover:not(:disabled) { background: #1c1917; }
 
-.snap-scroll {
-  scrollbar-width: none;
-}
+.fig-in { animation: fig 0.35s ease-out; }
+@keyframes fig { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-.snap-item {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+@media (prefers-reduced-motion: reduce) {
+  .fig-in { animation: none; }
 }

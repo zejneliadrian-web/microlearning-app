@@ -8,6 +8,7 @@ import { AlarmScreen } from './components/AlarmScreen'
 import { useScheduler, keyOf } from './hooks/useScheduler'
 import { unlockAudio } from './lib/alarmSound'
 import { registerSW } from './lib/notify'
+import { currentSubscription, pushConfigured, syncPush } from './lib/push'
 import { timesFor, type Timed } from './lib/times'
 
 const TABS = [
@@ -23,6 +24,17 @@ export default function App() {
   const { active } = useScheduler(api)
   const [test, setTest] = useState<Timed | null>(null)
   const alarm = active ?? test
+
+  // Håll push-servern i synk när du ändrar vilka bönor som ska notifiera.
+  useEffect(() => {
+    if (!pushConfigured) return
+    const t = setTimeout(() => {
+      void currentSubscription()
+        .then((s) => s && syncPush(api.store.alerts, api.store.prewarn))
+        .catch(() => undefined)
+    }, 800)
+    return () => clearTimeout(t)
+  }, [api.store.alerts, api.store.prewarn])
 
   useEffect(() => {
     void registerSW()

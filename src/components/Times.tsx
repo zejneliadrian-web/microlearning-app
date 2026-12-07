@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NAMES, fmt, nextPrayer, timesFor } from '../lib/times'
 import { askPermission, isIOS, isStandalone, permission, show } from '../lib/notify'
 import { unlockAudio } from '../lib/alarmSound'
+import { currentSubscription, disablePush, enablePush, pushConfigured, pushSupported } from '../lib/push'
 import type { AlertMode, StoreApi } from '../hooks/useStore'
 
 const MODES: { id: AlertMode; label: string }[] = [
@@ -15,6 +16,28 @@ export function Times({ api, onTestAlarm }: { api: StoreApi; onTestAlarm: () => 
   const { store } = api
   const [now, setNow] = useState(() => new Date())
   const [perm, setPerm] = useState(permission())
+  const [pushOn, setPushOn] = useState(false)
+  const [pushMsg, setPushMsg] = useState('')
+  useEffect(() => {
+    void currentSubscription().then((s) => setPushOn(!!s)).catch(() => undefined)
+  }, [])
+  const togglePush = async () => {
+    setPushMsg('')
+    try {
+      if (pushOn) {
+        await disablePush()
+        setPushOn(false)
+      } else {
+        const p = await askPermission()
+        setPerm(p)
+        if (p !== 'granted') return setPushMsg('Du måste tillåta notiser först.')
+        await enablePush(store.alerts, store.prewarn)
+        setPushOn(true)
+      }
+    } catch {
+      setPushMsg('Det gick inte att ansluta till servern. Försök igen senare.')
+    }
+  }
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(t)
@@ -124,6 +147,30 @@ export function Times({ api, onTestAlarm }: { api: StoreApi; onTestAlarm: () => 
             <p className="mt-2 text-xs text-amber-300/90">Du har valt notiser men har inte tillåtit dem än.</p>
           )}
         </div>
+      </div>
+
+      <div className="mt-4 rounded-2xl border border-stone-800 p-4 text-sm">
+        <p className="font-medium text-stone-200">Bakgrundsnotiser (push)</p>
+        {!pushConfigured ? (
+          <p className="mt-1 text-xs text-stone-500">
+            Inte kopplat till någon server än. Se PUSH.md i projektet för hur du slår på det.
+          </p>
+        ) : !pushSupported() ? (
+          <p className="mt-1 text-xs text-amber-300/90">
+            Den här webbläsaren stöder inte push. På iPhone: lägg till appen på hemskärmen först.
+          </p>
+        ) : (
+          <>
+            <p className="mt-1 text-xs text-stone-400">
+              Skickar notis även när appen är stängd, för de bönor du satt till Notis eller Båda.
+            </p>
+            <button onClick={() => void togglePush()} className="mt-3 rounded-full bg-amber-200 px-5 py-2 font-medium text-emerald-950">
+              {pushOn ? 'Stäng av bakgrundsnotiser' : 'Slå på bakgrundsnotiser'}
+            </button>
+            {pushOn && <p className="mt-2 text-xs text-emerald-300">Bakgrundsnotiser är på.</p>}
+            {pushMsg && <p className="mt-2 text-xs text-amber-300/90">{pushMsg}</p>}
+          </>
+        )}
       </div>
 
       <div className="mt-4 rounded-2xl bg-stone-900/60 p-4 text-xs leading-relaxed text-stone-400">

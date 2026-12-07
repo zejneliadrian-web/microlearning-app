@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "adhan": "npm:adhan@4.4.6",
+    "web-push": "npm:web-push@3.6.7",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2"
+  }
+}
